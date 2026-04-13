@@ -37,7 +37,10 @@ public class AutoController {
 
     @PostMapping
     public ResponseEntity <String> postAuto (@Valid @RequestBody Auto auto){
-        autoService.create(auto);
+        Auto creado = autoService.create(auto);
+        if(creado == null){
+            return ResponseEntity.status(409).body("Ya existe un auto con la patente registrada");
+        }
         return ResponseEntity.ok("Auto agregado existosamente");
     }
 

@@ -27,6 +27,9 @@ public class AutoRepository {
     }
 
     public Auto agregar(Auto auto) {
+        if(autoPorPatente(auto.getPatente()) != null){
+            return null;
+        }
         listaAutos.add(auto);
         return auto;
     }
