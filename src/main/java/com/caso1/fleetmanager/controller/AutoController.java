@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,7 @@ import com.caso1.fleetmanager.model.Auto;
 import com.caso1.fleetmanager.service.AutoService;
 
 import jakarta.validation.Valid;
+
 
 
 @RestController
@@ -56,7 +58,17 @@ public class AutoController {
         }
         return ResponseEntity.ok(auto);
     }
+
+    @DeleteMapping("{patente}")
+    public ResponseEntity <String> deleteAuto(@PathVariable String patente){
+        return ResponseEntity.ok(autoService.delete(patente));
+    }
     
+    @GetMapping("inicializar")
+    public ResponseEntity <String> inicializar(){
+        autoService.seed();
+        return ResponseEntity.ok("Libros cargados correctamente");
+    }
     
     
 }

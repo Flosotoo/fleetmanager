@@ -28,5 +28,13 @@ public class AutoService {
     public Auto update(String patente, Auto auto) {
         return autoRepository.modificarAuto(patente, auto);
     }
+
+    public String delete(String patente) {
+        return autoRepository.borrar(patente);
+    }
+
+    public void seed() {
+        autoRepository.seed();
+    }
     
 }
